@@ -8,7 +8,9 @@ import json
 from datetime import datetime
 
 load_dotenv()
-api_key = os.getenv("OPENAI_API_KEY")
+
+# Fix: look for GROQ_API_KEY first, fallback to OPENAI_API_KEY if needed
+api_key = os.getenv("GROQ_API_KEY") or os.getenv("OPENAI_API_KEY")
 
 print(f"DEBUG: Groq API Key status -> {'Loaded successfully 🎉' if api_key else 'MISSING ❌'}")
 
@@ -18,7 +20,7 @@ app = FastAPI(title="IT Support Copilot API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=["*"],  # Allows requests from your local frontend and anywhere else
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
