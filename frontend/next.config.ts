@@ -1,7 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async rewrites() {
+    return [
+      {
+        source: "/api/backend/:path*",
+        destination: "https://ai-it-support-copilot-1.onrender.com/:path*",
+      },
+    ];
+  },
 };
 
 export default nextConfig;
